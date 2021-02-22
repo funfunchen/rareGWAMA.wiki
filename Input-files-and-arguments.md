@@ -1,9 +1,14 @@
+------------------------------------------------------
+### TIPs
 :point_right: **All the score statistics files and imputation quality files should be tabix indexed.**      
 Say if you have such files: `study1.gz(score statistics files), study2.gz, study1.R2.gz(imputation quality files), study2.R2.gz`in your folder, and already added **tabix** to your `$PATH` environment variable, you could use:   
 
 ```for file in study*;do g=`zcat $file | head -200 | grep -n CHROM | cut -f1 -d":"`; tabix -f -S $g -s 1 -b 2 -e 2 $file; done```
 
 to tabix each file.
+
+------------------------------------------------------
+
 
 - [Input files and arguments](#input-files)
     - [Score statistic files files (Summary statistics)](#Score-statistics-files)
@@ -59,7 +64,7 @@ For more details, please see: [How do I get a sub-section of a VCF file?](http:/
 ```
 
 ### Ancestry files: <a name="ancestry-files"></a>
-1.ref.ancestry. 
+1. ref.ancestry. 
 
 You should have a original file (i.e. `ref.ancestry.ori`) as:
 ```
@@ -86,7 +91,7 @@ So, the final format should be a *matrix*:
 [6,] "samp6" "HIM,HCHS"
 ```
 
-2.study.ancestry.  
+2. study.ancestry.  
 
 Just a vector, as
 ```
